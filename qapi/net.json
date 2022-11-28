@@ -581,6 +581,16 @@
     '*mode':  'uint16' } }
 
 ##
+# @NetdevVNICOptions:
+#     Connect to a VNIC on the host.
+#
+# @ifname: VNIC interface name
+##
+{ 'struct': 'NetdevVNICOptions',
+  'data': {
+    'ifname':	'str' } }
+
+##
 # @NetdevBridgeOptions:
 #     Connect a host TAP network interface to a host bridge device.
 #
@@ -945,7 +955,7 @@
             { 'name': 'vde', 'if': 'CONFIG_VDE' },
             'bridge', 'hubport',
             { 'name': 'netmap', 'if': 'CONFIG_NETMAP' },
-            'vhost-user', 'vhost-vdpa',
+            'vhost-user', 'vhost-vdpa', 'vnic',
             { 'name': 'passt', 'if': 'CONFIG_PASST' },
             { 'name': 'af-xdp', 'if': 'CONFIG_AF_XDP' },
             { 'name': 'vmnet-host', 'if': 'CONFIG_VMNET' },
@@ -978,6 +988,7 @@
     'dgram':    'NetdevDgramOptions',
     'vde':      { 'type': 'NetdevVdeOptions',
                   'if': 'CONFIG_VDE' },
+    'vnic':     'NetdevVNICOptions',
     'bridge':   'NetdevBridgeOptions',
     'hubport':  'NetdevHubPortOptions',
     'netmap':   { 'type': 'NetdevNetmapOptions',
